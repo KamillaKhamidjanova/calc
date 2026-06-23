@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A beautiful scientific calculator with history, themes, and keyboard support." />
+  <title>Calc — A Beautiful Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="history-panel" id="historyPanel" aria-label="Calculation history">
+      <div class="history-head">
+        <h2>History</h2>
+        <button class="ghost-btn" id="clearHistory" title="Clear history">Clear</button>
+      </div>
+      <ul class="history-list" id="historyList"></ul>
+      <p class="history-empty" id="historyEmpty">No calculations yet.</p>
+    </aside>
+
+    <main class="calculator" role="application" aria-label="Calculator">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">∑</span>
+          <span class="title">Calc</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="toggleScientific" title="Toggle scientific keypad" aria-pressed="true">ƒx</button>
+          <button class="icon-btn" id="toggleHistory" title="Toggle history">🕘</button>
+          <button class="icon-btn" id="toggleTheme" title="Toggle theme">🌗</button>
+        </div>
+      </header>
+
+      <section class="display" aria-live="polite">
+        <div class="memory-flag" id="memoryFlag" aria-hidden="true">M</div>
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result">0</div>
+      </section>
+
+      <section class="keypad" id="keypad">
+        <div class="scientific" id="scientificPad">
+          <button class="key sci" data-fn="rad">RAD</button>
+          <button class="key sci" data-insert="Math.PI">π</button>
+          <button class="key sci" data-insert="Math.E">e</button>
+          <button class="key sci" data-fn="fact">x!</button>
+          <button class="key sci" data-insert="**2">x²</button>
+
+          <button class="key sci" data-insert="Math.sin(">sin</button>
+          <button class="key sci" data-insert="Math.cos(">cos</button>
+          <button class="key sci" data-insert="Math.tan(">tan</button>
+          <button class="key sci" data-insert="Math.log10(">log</button>
+          <button class="key sci" data-insert="Math.log(">ln</button>
+
+          <button class="key sci" data-insert="Math.sqrt(">√</button>
+          <button class="key sci" data-insert="**">xʸ</button>
+          <button class="key sci" data-insert="(">(</button>
+          <button class="key sci" data-insert=")">)</button>
+          <button class="key sci" data-insert="/100">%</button>
+
+          <button class="key sci mem" data-fn="mc">MC</button>
+          <button class="key sci mem" data-fn="mr">MR</button>
+          <button class="key sci mem" data-fn="mplus">M+</button>
+          <button class="key sci mem" data-fn="mminus">M−</button>
+          <button class="key sci mem" data-fn="ms">MS</button>
+        </div>
+
+        <div class="basic">
+          <button class="key fn" data-fn="clear">AC</button>
+          <button class="key fn" data-fn="backspace">⌫</button>
+          <button class="key fn" data-fn="negate">±</button>
+          <button class="key op" data-insert="/">÷</button>
+
+          <button class="key num" data-insert="7">7</button>
+          <button class="key num" data-insert="8">8</button>
+          <button class="key num" data-insert="9">9</button>
+          <button class="key op" data-insert="*">×</button>
+
+          <button class="key num" data-insert="4">4</button>
+          <button class="key num" data-insert="5">5</button>
+          <button class="key num" data-insert="6">6</button>
+          <button class="key op" data-insert="-">−</button>
+
+          <button class="key num" data-insert="1">1</button>
+          <button class="key num" data-insert="2">2</button>
+          <button class="key num" data-insert="3">3</button>
+          <button class="key op" data-insert="+">+</button>
+
+          <button class="key num zero" data-insert="0">0</button>
+          <button class="key num" data-insert=".">.</button>
+          <button class="key equals" data-fn="equals">=</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
